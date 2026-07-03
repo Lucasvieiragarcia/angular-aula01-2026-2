@@ -1,0 +1,64 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.naipes,
+.cartas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.carta {
+  width: 220px;
+  height: 320px;
+  border: 2px solid black;
+  border-radius: 12px;
+  background: white;
+  position: relative;
+}
+
+.canto {
+  position: absolute;
+  font-size: 26px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.superior {
+  top: 10px;
+  left: 10px;
+}
+
+.inferior {
+  bottom: 10px;
+  right: 10px;
+  transform: rotate(180deg);
+}
+
+.centro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 90px;
+}
+
+.selecionado {
+  background-color: #4f46e5;
+  color: white !important;
+  border: 2px solid #312e81;
+  transform: scale(1.05);
+}

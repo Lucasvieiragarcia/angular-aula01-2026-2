@@ -1,2 +1,64 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<div class="container">
+
+  <div class="naipes">
+    @for (naipe of naipes; track naipe.simbolo) {
+      <button
+        (click)="selecionarNaipe(naipe)"
+        [style.color]="naipe.cor"
+        [class.selecionado]="naipeSelecionado?.simbolo === naipe.simbolo">
+
+        {{ naipe.simbolo }}
+
+      </button>
+    }
+  </div>
+
+  <div class="cartas">
+    @for (carta of cartas; track carta) {
+      <button
+        (click)="selecionarCarta(carta)"
+        [class.selecionado]="valorSelecionado === carta">
+
+        {{ carta }}
+
+      </button>
+    }
+  </div>
+
+  @if (cartaSelecionada) {
+
+    <div class="carta">
+
+      <div
+        class="canto superior"
+        [style.color]="naipeSelecionado!.cor">
+
+        {{ valorSelecionado }}
+        <br>
+        {{ naipeSelecionado!.simbolo }}
+
+      </div>
+
+      <div
+        class="centro"
+        [style.color]="naipeSelecionado!.cor">
+
+        {{ naipeSelecionado!.simbolo }}
+
+      </div>
+
+      <div
+        class="canto inferior"
+        [style.color]="naipeSelecionado!.cor">
+
+        {{ valorSelecionado }}
+        <br>
+        {{ naipeSelecionado!.simbolo }}
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

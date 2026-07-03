@@ -14,5 +14,43 @@ import { NxWelcomeComponent } from './nx-welcome.component';
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'front';
+   naipes = [
+    { simbolo: '♦', cor: 'red' },
+    { simbolo: '♠', cor: 'black' },
+    { simbolo: '♥', cor: 'red' },
+    { simbolo: '♣', cor: 'black' }
+  ];
+
+  cartas = [
+    'A',
+    '2',
+    '3',
+    '4',
+    '5',
+    '6',
+    '7',
+    '8',
+    '9',
+    '10',
+    'J',
+    'Q',
+    'K'
+  ];
+
+  naipeSelecionado: { simbolo: string; cor: string } | null = null;
+
+  valorSelecionado = '';
+
+ selecionarNaipe(naipe: { simbolo: string; cor: string }): void {
+  this.naipeSelecionado = naipe;
+}
+
+  selecionarCarta(valor: string): void {
+    this.valorSelecionado = valor;
+  }
+
+  get cartaSelecionada(): boolean {
+  return this.naipeSelecionado !== null &&
+         this.valorSelecionado !== '';
+}
 }
